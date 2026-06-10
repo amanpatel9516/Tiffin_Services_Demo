@@ -128,6 +128,10 @@ window.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
   }
+
+  // Initialize mobile review carousel sliding & swipe detection
+  startMobileReviewAutoSlide();
+  setupReviewSwipeDetect();
 });
 
 // ==================== NAVIGATION & TOGGLES ====================
@@ -1961,3 +1965,89 @@ window.addEventListener('resize', () => {
     document.querySelectorAll('.view-container').forEach(vc => vc.style.paddingTop = '');
   }
 });
+
+/**
+ * Toggles the mobile floating action button (FAB) menu.
+ * @param {boolean} [open] - Optional state to force open/close.
+ */
+function toggleMobileFAB(open) {
+  const root = document.getElementById('m-fab-root');
+  const backdrop = document.getElementById('m-fab-backdrop');
+  if (!root || !backdrop) return;
+
+  const isOpen = (typeof open === 'boolean') ? open : !root.classList.contains('open');
+
+  if (isOpen) {
+    root.classList.add('open');
+    backdrop.classList.add('active');
+  } else {
+    root.classList.remove('open');
+    backdrop.classList.remove('active');
+  }
+}
+
+let currentReviewSlide = 0;
+let reviewInterval = null;
+
+/**
+ * Transitions the mobile reviews carousel to a specific slide index.
+ */
+function setMobileReviewSlide(index) {
+  currentReviewSlide = index;
+  const track = document.getElementById('mobile-review-track');
+  const dots = document.querySelectorAll('.m-carousel-dots .m-carousel-dot');
+  if (!track) return;
+  
+  // Slide the track
+  track.style.transform = `translateX(-${index * 100}vw)`;
+  
+  // Update dots
+  dots.forEach((dot, idx) => {
+    if (idx === index) {
+      dot.classList.add('active');
+    } else {
+      dot.classList.remove('active');
+    }
+  });
+}
+
+/**
+ * Starts auto-sliding of the mobile reviews carousel.
+ */
+function startMobileReviewAutoSlide() {
+  if (reviewInterval) clearInterval(reviewInterval);
+  reviewInterval = setInterval(() => {
+    let next = (currentReviewSlide + 1) % 3;
+    setMobileReviewSlide(next);
+  }, 4000);
+}
+
+/**
+ * Sets up touch swiping logic for the mobile reviews carousel.
+ */
+function setupReviewSwipeDetect() {
+  const container = document.getElementById('mobile-review-carousel');
+  if (!container) return;
+  let startX = 0;
+  let endX = 0;
+  
+  container.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+    if (reviewInterval) clearInterval(reviewInterval);
+  }, { passive: true });
+  
+  container.addEventListener('touchend', (e) => {
+    endX = e.changedTouches[0].clientX;
+    let diff = startX - endX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) {
+        let next = Math.min(currentReviewSlide + 1, 2);
+        setMobileReviewSlide(next);
+      } else {
+        let prev = Math.max(currentReviewSlide - 1, 0);
+        setMobileReviewSlide(prev);
+      }
+    }
+    startMobileReviewAutoSlide();
+  }, { passive: true });
+}

@@ -145,6 +145,49 @@
       </div>
     </section>
 
+    <!-- MOBILE ONLY QUICK ACTIONS GRID -->
+    <div class="m-quick-actions">
+      <div class="m-qa-card" onclick="scrollToId('menu-section')">
+        <div class="m-qa-icon gold">
+          <i data-lucide="utensils"></i>
+        </div>
+        <div class="m-qa-text">
+          <h5>Digital Menu</h5>
+          <p>Order fresh food</p>
+        </div>
+      </div>
+      
+      <div class="m-qa-card" onclick="openQuickWhatsAppOrder()">
+        <div class="m-qa-icon green">
+          <i data-lucide="message-square"></i>
+        </div>
+        <div class="m-qa-text">
+          <h5>Order Food</h5>
+          <p>Order on WhatsApp</p>
+        </div>
+      </div>
+      
+      <div class="m-qa-card" onclick="scrollToId('reservation-section')">
+        <div class="m-qa-icon blue">
+          <i data-lucide="calendar"></i>
+        </div>
+        <div class="m-qa-text">
+          <h5>Book Table</h5>
+          <p>Instant booking</p>
+        </div>
+      </div>
+      
+      <div class="m-qa-card" onclick="setDemoMode('tiffin'); scrollToId('specials-section')">
+        <div class="m-qa-icon purple">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <div class="m-qa-text">
+          <h5>Tiffin Plans</h5>
+          <p>Monthly subscriptions</p>
+        </div>
+      </div>
+    </div>
+
     <!-- TRUST BAR -->
     <section class="trust-bar">
       <div class="trust-grid">
@@ -495,6 +538,93 @@
           </p>
         </div>
       </div>
+
+      <!-- Mobile-only Review Carousel -->
+      <div class="m-review-carousel" id="mobile-review-carousel">
+        <div class="m-review-track" id="mobile-review-track">
+          <!-- Slide 1 -->
+          <div class="m-review-slide">
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <div class="author-avatar">R</div>
+                  <div class="author-info">
+                    <h4>Rahul Sharma</h4>
+                    <p>Local Guide • 18 Reviews</p>
+                  </div>
+                </div>
+                <i data-lucide="check-circle" style="color:var(--success); width:18px; height:18px;"></i>
+              </div>
+              <div class="review-stars">
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px; border:none;"></i>
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px; border:none;"></i>
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px; border:none;"></i>
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px; border:none;"></i>
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px; border:none;"></i>
+              </div>
+              <p class="review-text">
+                "Amazing food and quick delivery. The Butter Chicken is exceptionally rich and flavorful. Ordering via WhatsApp was seamless!"
+              </p>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="m-review-slide">
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <div class="author-avatar" style="background:#ECECFE; color:#4F46E5;">P</div>
+                  <div class="author-info">
+                    <h4>Priya Patel</h4>
+                    <p>Verified Customer</p>
+                  </div>
+                </div>
+                <i data-lucide="check-circle" style="color:var(--success); width:18px; height:18px;"></i>
+              </div>
+              <div class="review-stars">
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+              </div>
+              <p class="review-text">
+                "Best restaurant in town. The table QR menu system is so convenient! We scanned, ordered our drinks, and called the waiter for billing instantly."
+              </p>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="m-review-slide">
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <div class="author-avatar" style="background:#ECFDF5; color:#059669;">A</div>
+                  <div class="author-info">
+                    <h4>Aman Verma</h4>
+                    <p>Local Guide • 42 Reviews</p>
+                  </div>
+                </div>
+                <i data-lucide="check-circle" style="color:var(--success); width:18px; height:18px;"></i>
+              </div>
+              <div class="review-stars">
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+                <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+              </div>
+              <p class="review-text">
+                "Fresh food and excellent service. I've subscribed to their monthly Deluxe Tiffin Plan, and they deliver hot, fresh, homestyle meals daily."
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Carousel Dots -->
+        <div class="m-carousel-dots">
+          <span class="m-carousel-dot active" onclick="setMobileReviewSlide(0)"></span>
+          <span class="m-carousel-dot" onclick="setMobileReviewSlide(1)"></span>
+          <span class="m-carousel-dot" onclick="setMobileReviewSlide(2)"></span>
+        </div>
+      </div>
     </section>
 
     <!-- PREMIUM TABLE RESERVATION SECTION (Dine-in Mode Only) -->
@@ -774,6 +904,39 @@
       <button class="quick-cta-btn whatsapp" onclick="openQuickWhatsAppOrder()">
         <i data-lucide="message-square"></i>
       </button>
+    </div>
+
+    <!-- FAB Backdrop for background blur -->
+    <div class="m-fab-backdrop" id="m-fab-backdrop" onclick="toggleMobileFAB(false)"></div>
+
+    <!-- MOBILE-ONLY EXPANDABLE FAB -->
+    <div class="m-fab-root" id="m-fab-root">
+      <button class="m-fab-btn" onclick="toggleMobileFAB()" id="m-fab-trigger">
+        <i data-lucide="plus"></i>
+      </button>
+      <div class="m-fab-menu">
+        <!-- WhatsApp -->
+        <div class="m-fab-item" onclick="openQuickWhatsAppOrder(); toggleMobileFAB(false)">
+          <span class="m-fab-item-label">WhatsApp Order</span>
+          <button class="m-fab-item-btn whatsapp">
+            <i data-lucide="message-square"></i>
+          </button>
+        </div>
+        <!-- Call -->
+        <div class="m-fab-item" onclick="location.href='tel:+919876543210'; toggleMobileFAB(false)">
+          <span class="m-fab-item-label">Call Restaurant</span>
+          <button class="m-fab-item-btn call">
+            <i data-lucide="phone"></i>
+          </button>
+        </div>
+        <!-- Reserve -->
+        <div class="m-fab-item" onclick="scrollToId('reservation-section'); toggleMobileFAB(false)">
+          <span class="m-fab-item-label">Book a Table</span>
+          <button class="m-fab-item-btn reserve">
+            <i data-lucide="calendar"></i>
+          </button>
+        </div>
+      </div>
     </div>
 
   </div> <!-- /#customer-view -->
