@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodHub Restaurant - Premium Ordering, Tiffin & QR Dine-in Demo</title>
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- ==================== PERSISTENT FLOATING DEMO CONTROL BAR ==================== -->
+  <header class="demo-control-bar">
+    <div class="demo-logo">
+      <i data-lucide="sparkles"></i>
+      <span>Chesita<span class="highlight">WorkHub</span> Demo</span>
+    </div>
+    
+    <div class="demo-selectors">
+      <!-- Demo Mode Group -->
+      <div class="demo-mode-group">
+        <button class="demo-mode-btn active" id="btn-mode-restaurant" onclick="setDemoMode('restaurant')">
+          <i data-lucide="utensils"></i> Dine-In Mode
+        </button>
+        <button class="demo-mode-btn" id="btn-mode-takeaway" onclick="setDemoMode('takeaway')">
+          <i data-lucide="shopping-bag"></i> Takeaway Mode
+        </button>
+        <button class="demo-mode-btn" id="btn-mode-tiffin" onclick="setDemoMode('tiffin')">
+          <i data-lucide="calendar"></i> Tiffin Mode
+        </button>
+      </div>
+
+      <!-- Quick Tour Guide Button -->
+      <button class="demo-mode-btn" style="border:1.5px dashed var(--accent); color:var(--accent); background:rgba(217, 119, 6, 0.08); font-weight: 700; border-radius: 30px;" onclick="startDemoTour()">
+        <i data-lucide="help-circle"></i> Quick Tour
+      </button>
+
+      <!-- View Toggle Group -->
+      <div class="view-toggle-group">
+        <button class="view-toggle-btn active" id="btn-view-customer" onclick="setView('customer')">
+          <span class="live-dot"></span> Customer View
+        </button>
+        <button class="view-toggle-btn" id="btn-view-owner" onclick="setView('owner')">
+          <i data-lucide="briefcase"></i> Owner Dashboard
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================================== -->
+  <!-- ==================== 1. CUSTOMER LIVE SITE VIEW CONTAINER =================== -->
+  <!-- ============================================================================== -->
+  <div id="customer-view" class="view-container active">
+    
+    <!-- Site Navigation Header -->
+    <nav class="site-nav">
+      <div class="site-logo">
+        <i data-lucide="chef-hat"></i>
+        <span>FoodHub<span style="color:var(--accent);">.</span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#menu-section" class="nav-link">Digital Menu</a></li>
+        <li class="nav-dine-only"><a href="#dine-in-section" class="nav-link">QR Dine-In</a></li>
+        <li class="nav-dine-only"><a href="#reservation-section" class="nav-link">Reserve Table</a></li>
+        <li class="nav-tiffin-only" style="display:none;"><a href="#tiffin-plans-section" class="nav-link">Subscription Plans</a></li>
+        <li><a href="#reviews-section" class="nav-link">Reviews</a></li>
+        <li><a href="#delivery-section" class="nav-link">Delivery Areas</a></li>
+      </ul>
+      <div class="nav-actions">
+        <!-- Dashboard Jump for Owners -->
+        <button class="btn-outline" onclick="setView('owner')">
+          <i data-lucide="line-chart"></i> Demo CRM Dashboard
+        </button>
+        <!-- Account Panel Trigger -->
+        <button class="btn-icon" onclick="toggleAccountDrawer(true)">
+          <i data-lucide="user"></i>
+        </button>
+        <!-- Cart Trigger -->
+        <button class="btn-icon" onclick="toggleCartDrawer(true)">
+          <i data-lucide="shopping-cart"></i>
+          <span class="badge" id="cart-badge-count">0</span>
+        </button>
+        <!-- Call CTA -->
+        <a href="tel:+919876543210" class="btn-primary">
+          <i data-lucide="phone"></i> Call Now
+        </a>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-sec" id="home">
+      <div class="hero-content">
+        <div class="badge-tag">
+          <span class="badge-pulse"></span>
+          <span id="hero-mini-badge">Premium Dine-In Experience</span>
+        </div>
+        <h1 class="hero-title" id="hero-headline">
+          Fresh Delicious Food <br>Delivered To Your <span class="highlight">Doorstep</span>
+        </h1>
+        <p class="hero-subtitle" id="hero-subheadline">
+          Order your favorite meals, reserve tables, and enjoy restaurant-quality food at home. Fresh ingredients, hygienic kitchen, and lightning-fast direct delivery.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu-section" class="btn-accent">
+            <i data-lucide="menu"></i> View Menu
+          </a>
+          <button class="btn-whatsapp-color" onclick="openQuickWhatsAppOrder()">
+            <i data-lucide="message-square"></i> Order on WhatsApp
+          </button>
+          <a href="#reservation-section" class="btn-outline nav-dine-only">
+            <i data-lucide="calendar"></i> Reserve Table
+          </a>
+          <button class="btn-primary nav-dine-only" onclick="scrollToDineInPanel()">
+            <i data-lucide="qr-code"></i> Call Waiter
+          </button>
+        </div>
+      </div>
+      
+      <div class="hero-image-wrapper">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=600" alt="Delicious Food Plate" class="hero-main-img" id="hero-image">
+        
+        <!-- Dine-in QR Float Banner -->
+        <div class="floating-qr-card nav-dine-only">
+          <div class="qr-code-box">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://foodhub-demo.netlify.app/dinein" alt="QR Menu">
+          </div>
+          <div class="qr-info">
+            <h4>Dine-in QR Menu</h4>
+            <p>Scan code at Table 04 to view menu, call waiter, or request bill instantly.</p>
+          </div>
+        </div>
+
+        <!-- Floating Delivery Badge -->
+        <div class="floating-delivery-badge">
+          <i data-lucide="bike"></i>
+          <span>Direct Fast Delivery</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <section class="trust-bar">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <i data-lucide="leaf"></i>
+          <span>Fresh Ingredients</span>
+        </div>
+        <div class="trust-item">
+          <i data-lucide="shield-check"></i>
+          <span>Hygienic Kitchen</span>
+        </div>
+        <div class="trust-item">
+          <i data-lucide="zap"></i>
+          <span>Fast Delivery</span>
+        </div>
+        <div class="trust-item">
+          <i data-lucide="users"></i>
+          <span>Trusted By Thousands</span>
+        </div>
+        <div class="trust-item">
+          <i data-lucide="lock"></i>
+          <span>Secure Ordering</span>
+        </div>
+        <div class="trust-item">
+          <i data-lucide="star"></i>
+          <span>Quality Assured</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREMIUM INTERACTIVE DINE-IN SERVICE PANEL (For Restaurant Mode) -->
+    <section class="dinein-demo-section section-padding nav-dine-only" id="dine-in-section">
+      <div class="section-header">
+        <span class="section-subtitle">Dine-in Premium Features</span>
+        <h2 class="section-title">Zero-Contact <span class="highlight">Dine-In</span> Platform</h2>
+        <p class="section-desc">Empower customers inside your restaurant to order directly, request staff service, or call for the bill directly from their phones. Cuts down staffing needs and increases speed.</p>
+      </div>
+
+      <div class="dinein-panel">
+        <div class="dinein-info">
+          <h3>Try the Dine-in Features live:</h3>
+          <p>Click the buttons on the interactive mock mobile phone to simulate a customer sitting at Table #04. Go to the <strong>Owner Dashboard ➔ Kitchen Queue</strong> to see the service alerts trigger in real time!</p>
+          
+          <div class="dinein-features-grid">
+            <div class="dinein-feat-card">
+              <i data-lucide="menu"></i>
+              <div>
+                <h5>Scan & View Menu</h5>
+                <p>Digital interactive menu loads instantly, no app download required.</p>
+              </div>
+            </div>
+            <div class="dinein-feat-card">
+              <i data-lucide="bell"></i>
+              <div>
+                <h5>Call a Waiter</h5>
+                <p>Ping the staff console with single tap. Staff receives audio table notifications.</p>
+              </div>
+            </div>
+            <div class="dinein-feat-card">
+              <i data-lucide="receipt"></i>
+              <div>
+                <h5>Request Bill & Pay</h5>
+                <p>Alert staff to prepare printed checks or send UPI links directly.</p>
+              </div>
+            </div>
+            <div class="dinein-feat-card">
+              <i data-lucide="database"></i>
+              <div>
+                <h5>Loyalty Sync</h5>
+                <p>Automatic point crediting linked to phone number upon bill settlement.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="dinein-actions">
+            <button class="btn-accent" onclick="scrollToMenu()"><i data-lucide="eye"></i> Preview Customer Menu</button>
+            <button class="btn-outline" onclick="setView('owner')"><i data-lucide="layout-dashboard"></i> View Owner Alert Board</button>
+          </div>
+        </div>
+
+        <div class="dinein-mock-phone">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="phone-header">
+              <div class="phone-logo"><i data-lucide="chef-hat" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:4px;"></i>FoodHub</div>
+              <div class="phone-table">TABLE #04</div>
+            </div>
+            
+            <div class="phone-content">
+              <p style="font-size:0.8rem;color:#A1A1AA;margin-bottom:8px;">Scan Successful. Choose an action:</p>
+              
+              <button class="phone-btn" onclick="scrollToMenu()">
+                <i data-lucide="menu"></i> View Digital Menu
+              </button>
+              
+              <button class="phone-btn phone-btn-call" id="btn-phone-call-waiter" onclick="triggerPhoneServiceCall('Waiter Call')">
+                <i data-lucide="bell"></i> Call Waiter
+              </button>
+              
+              <button class="phone-btn phone-btn-bill" id="btn-phone-req-bill" onclick="triggerPhoneServiceCall('Bill Requested')">
+                <i data-lucide="receipt"></i> Request Bill
+              </button>
+            </div>
+            
+            <div class="phone-footer">
+              FoodHub Table QR System &copy; 2026
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR CATEGORIES -->
+    <section class="section-padding" id="categories-section">
+      <div class="section-header">
+        <span class="section-subtitle">Fresh Flavors</span>
+        <h2 class="section-title">Explore Our <span class="highlight">Popular</span> Categories</h2>
+        <p class="section-desc">Handcrafted recipes with locally-sourced premium ingredients to soothe your cravings.</p>
+      </div>
+
+      <div class="category-container">
+        <!-- Rendered Dynamically in app.js -->
+      </div>
+    </section>
+
+    <!-- TODAY'S SPECIALS & DELUXE TIFFIN OFFERS -->
+    <section class="section-padding" style="background-color: var(--white);" id="specials-section">
+      <div class="section-header">
+        <span class="section-subtitle" id="specials-mini-subtitle">Chef's Signature</span>
+        <h2 class="section-title" id="specials-heading">Today's <span class="highlight">Exquisite</span> Specials</h2>
+        <p class="section-desc" id="specials-desc">Indulge in our most recommended items, freshly prepared daily by our head chefs.</p>
+      </div>
+
+      <!-- Dine-in & Takeaway Cards Grid -->
+      <div class="dishes-grid" id="todays-specials-grid">
+        <!-- Rendered Dynamically in app.js -->
+      </div>
+
+      <!-- Tiffin Subscriptions Plans (Shown in Tiffin Mode) -->
+      <div class="tiffin-plans-grid" id="tiffin-plans-grid" style="display:none;">
+        <!-- Tiffin Plan 1 -->
+        <div class="tiffin-card">
+          <h3>Standard Tiffin Plan</h3>
+          <p class="tiffin-subtitle">Healthy home-style food, low oil & spices</p>
+          <div class="tiffin-price-container">
+            <span class="tiffin-price">₹2,499</span>
+            <span class="tiffin-price-period">/ month</span>
+          </div>
+          <ul class="tiffin-features-list">
+            <li><i data-lucide="check-circle-2"></i> 22 Meals (Mon - Sat Lunch)</li>
+            <li><i data-lucide="check-circle-2"></i> 4 Roti, 1 Veg, 1 Dal, Rice, Salad</li>
+            <li><i data-lucide="check-circle-2"></i> Eco-Friendly Hot Tiffin Box</li>
+            <li><i data-lucide="check-circle-2"></i> Pause Subscription Anytime</li>
+            <li><i data-lucide="check-circle-2"></i> Free Doorstep Delivery</li>
+          </ul>
+          <button class="btn-accent" onclick="subscribeTiffin('Standard Plan', '₹2,499')">
+            <i data-lucide="credit-card"></i> Subscribe Plan
+          </button>
+        </div>
+
+        <!-- Tiffin Plan 2 -->
+        <div class="tiffin-card popular-plan">
+          <span class="popular-ribbon">Best Value</span>
+          <h3>Deluxe Tiffin Plan</h3>
+          <p class="tiffin-subtitle">Premium curries, raita, and sweet treats</p>
+          <div class="tiffin-price-container">
+            <span class="tiffin-price">₹3,999</span>
+            <span class="tiffin-price-period">/ month</span>
+          </div>
+          <ul class="tiffin-features-list">
+            <li><i data-lucide="check-circle-2"></i> 44 Meals (Mon - Sat Lunch & Dinner)</li>
+            <li><i data-lucide="check-circle-2"></i> 4 Roti, 2 Veg, 1 Paneer/Dal, Special Rice</li>
+            <li><i data-lucide="check-circle-2"></i> Raita, Pickle, Weekend Special Dessert</li>
+            <li><i data-lucide="check-circle-2"></i> Flexible Delivery Time Slots</li>
+            <li><i data-lucide="check-circle-2"></i> Pause & Resume via WhatsApp</li>
+          </ul>
+          <button class="btn-accent" onclick="subscribeTiffin('Deluxe Plan', '₹3,999')">
+            <i data-lucide="credit-card"></i> Subscribe Plan
+          </button>
+        </div>
+
+        <!-- Tiffin Plan 3 -->
+        <div class="tiffin-card">
+          <h3>Premium Executive Plan</h3>
+          <p class="tiffin-subtitle">Gourmet chef special selection & custom diet</p>
+          <div class="tiffin-price-container">
+            <span class="tiffin-price">₹5,499</span>
+            <span class="tiffin-price-period">/ month</span>
+          </div>
+          <ul class="tiffin-features-list">
+            <li><i data-lucide="check-circle-2"></i> 44 Meals + 4 Sunday Feasts</li>
+            <li><i data-lucide="check-circle-2"></i> Executive Menu (Veg & Non-Veg choice)</li>
+            <li><i data-lucide="check-circle-2"></i> Personalized Calorie/Diet adjustments</li>
+            <li><i data-lucide="check-circle-2"></i> Dedicated Account Manager</li>
+            <li><i data-lucide="check-circle-2"></i> Priority Hot Bag Delivery</li>
+          </ul>
+          <button class="btn-accent" onclick="subscribeTiffin('Executive Plan', '₹5,499')">
+            <i data-lucide="credit-card"></i> Subscribe Plan
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREMIUM DIGITAL MENU -->
+    <section class="section-padding" id="menu-section">
+      <div class="section-header">
+        <span class="section-subtitle">Gourmet Menu</span>
+        <h2 class="section-title">Explore Our Full <span class="highlight">Digital</span> Menu</h2>
+        <p class="section-desc">Search, filter, and order instantly. Experience a digital ordering menu that drives higher average order values.</p>
+      </div>
+
+      <div class="menu-controls">
+        <div class="search-bar">
+          <i data-lucide="search"></i>
+          <input type="text" id="menu-search-input" placeholder="Search dishes (e.g. Butter Chicken)..." onkeyup="handleMenuSearch()">
+        </div>
+        
+        <div class="filter-toggles">
+          <button class="filter-btn active" id="btn-filter-all" onclick="filterMenuCategory('all')">
+            All Items
+          </button>
+          <button class="filter-btn" id="btn-filter-starters" onclick="filterMenuCategory('Starters')">
+            Starters
+          </button>
+          <button class="filter-btn" id="btn-filter-main" onclick="filterMenuCategory('Main Course')">
+            Main Course
+          </button>
+          <button class="filter-btn" id="btn-filter-breads" onclick="filterMenuCategory('Breads')">
+            Breads
+          </button>
+          <button class="filter-btn" id="btn-filter-rice" onclick="filterMenuCategory('Rice')">
+            Rice
+          </button>
+          <button class="filter-btn" id="btn-filter-desserts" onclick="filterMenuCategory('Desserts')">
+            Desserts
+          </button>
+          <button class="filter-btn" id="btn-filter-veg" onclick="toggleVegDietFilter()">
+            <span class="veg-indicator-dot veg"></span> Veg Only
+          </button>
+        </div>
+      </div>
+
+      <div class="dishes-grid" id="full-menu-grid">
+        <!-- Rendered Dynamically in app.js -->
+      </div>
+    </section>
+
+    <!-- GOOGLE REVIEWS SECTION -->
+    <section class="reviews-section section-padding" id="reviews-section">
+      <div class="section-header">
+        <span class="section-subtitle">Real Social Proof</span>
+        <h2 class="section-title">Loved By <span class="highlight">Thousands</span> Of Food Lovers</h2>
+        <p class="section-desc">Don't take our word for it. Here is what our verified local patrons have to say about our dining and delivery services.</p>
+      </div>
+
+      <div style="text-align: center;">
+        <div class="google-trust-badge">
+          <div class="google-logo">
+            <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+          </div>
+          <div class="google-stars">
+            <h4>4.8 ★ Rating</h4>
+            <div class="google-stars-row">
+              <i data-lucide="star" style="fill:#FBBC05; width:16px; height:16px;"></i>
+              <i data-lucide="star" style="fill:#FBBC05; width:16px; height:16px;"></i>
+              <i data-lucide="star" style="fill:#FBBC05; width:16px; height:16px;"></i>
+              <i data-lucide="star" style="fill:#FBBC05; width:16px; height:16px;"></i>
+              <i data-lucide="star" style="fill:#FBBC05; width:16px; height:16px;"></i>
+            </div>
+          </div>
+          <div style="border-left:1.5px solid var(--border); padding-left:20px; text-align: left;">
+            <strong style="font-size:1.1rem; color:var(--primary);">150+ Reviews</strong>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin:0;">Verified Local Guides & Diners</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <!-- Review 1 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-author">
+              <div class="author-avatar">R</div>
+              <div class="author-info">
+                <h4>Rahul Sharma</h4>
+                <p>Local Guide • 18 Reviews</p>
+              </div>
+            </div>
+            <i data-lucide="check-circle" style="color:var(--success); width:18px; height:18px;"></i>
+          </div>
+          <div class="review-stars">
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px; border:none;"></i>
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px; border:none;"></i>
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px; border:none;"></i>
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px; border:none;"></i>
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px; border:none;"></i>
+          </div>
+          <p class="review-text">
+            "Amazing food and quick delivery. The Butter Chicken is exceptionally rich and flavorful, and they packaged it beautifully. Ordering via their direct WhatsApp menu was seamless!"
+          </p>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-author">
+              <div class="author-avatar" style="background:#ECECFE; color:#4F46E5;">P</div>
+              <div class="author-info">
+                <h4>Priya Patel</h4>
+                <p>Verified Customer</p>
+              </div>
+            </div>
+            <i data-lucide="check-circle" style="color:var(--success); width:18px; height:18px;"></i>
+          </div>
+          <div class="review-stars">
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+          </div>
+          <p class="review-text">
+            "Best restaurant in town. The table QR menu system is so convenient! We scanned, ordered our drinks, and called the waiter for billing without waving our hands around. 10/10 dining experience."
+          </p>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-author">
+              <div class="author-avatar" style="background:#ECFDF5; color:#059669;">A</div>
+              <div class="author-info">
+                <h4>Aman Verma</h4>
+                <p>Local Guide • 42 Reviews</p>
+              </div>
+            </div>
+            <i data-lucide="check-circle" style="color:var(--success); width:18px; height:18px;"></i>
+          </div>
+          <div class="review-stars">
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+            <i data-lucide="star" style="fill:#FBBC05; width:14px; height:14px;"></i>
+          </div>
+          <p class="review-text">
+            "Fresh food and excellent service. I've subscribed to their monthly Deluxe Tiffin Plan, and they deliver hot, fresh, homestyle meals daily. It's incredibly consistent and saves so much time."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREMIUM TABLE RESERVATION SECTION (Dine-in Mode Only) -->
+    <section class="section-padding nav-dine-only" id="reservation-section">
+      <div class="section-header">
+        <span class="section-subtitle">Luxury Seating</span>
+        <h2 class="section-title">Reserve A <span class="highlight">Luxury</span> Table</h2>
+        <p class="section-desc">Book your dining experience. Instantly updates the owner CRM to confirm table allocations and preferences.</p>
+      </div>
+
+      <div class="reservation-container">
+        <!-- Form Pane -->
+        <div class="reservation-form-container">
+          <h3>Booking Details</h3>
+          <p>Provide your reservation slots. Confirmation details will be sent shortly.</p>
+          
+          <form id="table-booking-form" onsubmit="handleTableBookingSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="res-name">Full Name</label>
+                <input type="text" id="res-name" placeholder="E.g., Rahul Sen" required>
+              </div>
+              <div class="form-group">
+                <label for="res-phone">Phone Number</label>
+                <input type="tel" id="res-phone" placeholder="E.g., +91 98765 43210" required>
+              </div>
+              <div class="form-group">
+                <label for="res-guests">Number of Guests</label>
+                <select id="res-guests" required>
+                  <option value="2">2 People</option>
+                  <option value="3">3 People</option>
+                  <option value="4" selected>4 People</option>
+                  <option value="6">6 People</option>
+                  <option value="8">8+ People (Family Table)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="res-date">Date</label>
+                <input type="date" id="res-date" required>
+              </div>
+              <div class="form-group">
+                <label for="res-time">Preferred Time</label>
+                <select id="res-time" required>
+                  <option value="12:30 PM">12:30 PM (Lunch)</option>
+                  <option value="01:30 PM">01:30 PM (Lunch)</option>
+                  <option value="07:30 PM" selected>07:30 PM (Dinner)</option>
+                  <option value="08:30 PM">08:30 PM (Dinner)</option>
+                  <option value="09:30 PM">09:30 PM (Dinner)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="res-requests">Special Dietary/Seating Requests</label>
+                <input type="text" id="res-requests" placeholder="E.g., Birthday decor, window seat, kid chair">
+              </div>
+            </div>
+            
+            <button type="submit" class="btn-accent" style="width: 100%;">
+              <i data-lucide="calendar-check"></i> Book Table Instantly
+            </button>
+          </form>
+        </div>
+
+        <!-- Visual Info Pane -->
+        <div class="reservation-info-pane">
+          <div class="res-info-header">
+            <h3>FoodHub Experience</h3>
+            <p>Our restaurant hosts premium candlelight dinner arrangements, live classical music, and personalized premium seating configurations.</p>
+          </div>
+          
+          <div class="res-info-list">
+            <div class="res-info-item">
+              <i data-lucide="clock"></i>
+              <div>
+                <h4>Hours of Operation</h4>
+                <p>Monday - Sunday: 11:30 AM - 11:00 PM</p>
+              </div>
+            </div>
+            <div class="res-info-item">
+              <i data-lucide="map-pin"></i>
+              <div>
+                <h4>Location</h4>
+                <p>Plot 48, Sector 15-A, Opp Metro Station, New Delhi</p>
+              </div>
+            </div>
+            <div class="res-info-item">
+              <i data-lucide="heart"></i>
+              <div>
+                <h4>Ambience Perks</h4>
+                <p>Hygienic layouts, air conditioned private chambers, child-safe playgrounds, and secure VIP valet parking.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="res-info-footer">
+            <h4>For Direct V.I.P Booking:</h4>
+            <p>+91 98765 43210</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM-STYLE GALLERY SECTION -->
+    <section class="section-padding" style="background-color: var(--white);" id="gallery-section">
+      <div class="section-header">
+        <span class="section-subtitle">Visual Delights</span>
+        <h2 class="section-title">Sneak Peek Into Our <span class="highlight">Ambience</span></h2>
+        <p class="section-desc">Glance at our beautiful restaurant layouts, premium plating, and ultra-hygienic kitchen space.</p>
+      </div>
+
+      <div class="gallery-filter-tabs">
+        <button class="filter-btn active" id="btn-gallery-all" onclick="filterGallery('all')">All Photos</button>
+        <button class="filter-btn" id="btn-gallery-interior" onclick="filterGallery('interior')">Interior & Dining</button>
+        <button class="filter-btn" id="btn-gallery-food" onclick="filterGallery('food')">Food Plating</button>
+        <button class="filter-btn" id="btn-gallery-kitchen" onclick="filterGallery('kitchen')">Chef & Kitchen</button>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid-element">
+        <!-- Rendered Dynamically in app.js -->
+      </div>
+    </section>
+
+    <!-- DELIVERY AREAS & INTERACTIVE SVG MAP -->
+    <section class="section-padding" id="delivery-section">
+      <div class="section-header">
+        <span class="section-subtitle">Delivery Zones</span>
+        <h2 class="section-title">We Deliver In Your <span class="highlight">Neighborhood</span></h2>
+        <p class="section-desc">Direct fast delivery coverage maps. Track your tiffin box or hot takeaway meals in real time.</p>
+      </div>
+
+      <div class="delivery-container">
+        <div class="delivery-list-cards">
+          <div class="delivery-card">
+            <i data-lucide="building"></i>
+            <h4>City Center</h4>
+            <p>15-20 Min Delivery • Free Service</p>
+          </div>
+          <div class="delivery-card">
+            <i data-lucide="home"></i>
+            <h4>Residential Suburbs</h4>
+            <p>20-25 Min Delivery • Active Route</p>
+          </div>
+          <div class="delivery-card">
+            <i data-lucide="graduation-cap"></i>
+            <h4>Nearby Colleges</h4>
+            <p>15 Min Priority Student Deliveries</p>
+          </div>
+          <div class="delivery-card">
+            <i data-lucide="briefcase"></i>
+            <h4>Business District</h4>
+            <p>Quick corporate lunch orders box deliveries</p>
+          </div>
+        </div>
+
+        <div class="delivery-map-panel">
+          <h3 style="font-size:1.2rem; margin-bottom:12px;">Live Route Area Map</h3>
+          
+          <div class="map-svg-container">
+            <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+              <!-- Map Grid Background Paths -->
+              <rect width="400" height="250" fill="#E0F2FE" />
+              <!-- River / Park Paths -->
+              <path d="M 0,180 Q 120,160 200,210 T 400,190 L 400,250 L 0,250 Z" fill="#93C5FD" opacity="0.6"/>
+              <!-- Roads -->
+              <line x1="200" y1="0" x2="200" y2="250" stroke="#FFFFFF" stroke-width="6"/>
+              <line x1="0" y1="125" x2="400" y2="125" stroke="#FFFFFF" stroke-width="6"/>
+              <path d="M 50,0 Q 150,80 350,250" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-dasharray="5,5"/>
+              
+              <!-- Delivery Zone Radius -->
+              <circle cx="200" cy="125" r="90" fill="rgba(217, 119, 6, 0.08)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4,4"/>
+              
+              <!-- Restaurant Pin (Center) -->
+              <circle cx="200" cy="125" r="8" fill="var(--primary)"/>
+              <circle cx="200" cy="125" r="4" fill="var(--accent)"/>
+              
+              <!-- Delivery Boys Moving Paths -->
+              <circle cx="140" cy="90" r="5" fill="#EF4444" id="map-rider-1">
+                <animate attributeName="cx" values="140;180;200;160;140" dur="8s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="90;110;125;105;90" dur="8s" repeatCount="indefinite" />
+              </circle>
+              
+              <circle cx="270" cy="160" r="5" fill="#10B981" id="map-rider-2">
+                <animate attributeName="cx" values="270;240;200;220;270" dur="10s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="160;140;125;145;160" dur="10s" repeatCount="indefinite" />
+              </circle>
+
+              <!-- Labels -->
+              <text x="210" y="120" font-size="9" font-weight="bold" fill="var(--primary)">FoodHub HQ</text>
+              <text x="50" y="50" font-size="8" fill="var(--text-muted)">Residential Area</text>
+              <text x="280" y="40" font-size="8" fill="var(--text-muted)">Business Hub</text>
+              <text x="60" y="210" font-size="8" fill="var(--text-muted)">College Campus</text>
+            </svg>
+            
+            <div class="map-overlay-card">
+              <span class="status-dot"></span>
+              <span><strong>2 Active Riders</strong> delivering hot food</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-sec">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <h3>FoodHub.</h3>
+          <p>Providing premium dining, fast home deliveries, and hygienic daily subscription meals. Your local tech-enabled taste partner.</p>
+          <div class="footer-socials">
+            <button class="btn-icon" style="background:rgba(255,255,255,0.05); color:#fff; border:none;"><i data-lucide="facebook"></i></button>
+            <button class="btn-icon" style="background:rgba(255,255,255,0.05); color:#fff; border:none;"><i data-lucide="instagram"></i></button>
+            <button class="btn-icon" style="background:rgba(255,255,255,0.05); color:#fff; border:none;"><i data-lucide="twitter"></i></button>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Demo Navigation</h4>
+          <ul>
+            <li><a href="#home">Home Base</a></li>
+            <li><a href="#menu-section">Digital Menu</a></li>
+            <li><a href="#reviews-section">Google Reviews</a></li>
+            <li><a href="#delivery-section">Delivery Coverage</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Business Operations</h4>
+          <ul>
+            <li><a href="#" onclick="setView('owner')">Admin CRM Panel</a></li>
+            <li><a href="#" onclick="setView('owner')">Kitchen Ticket Queue</a></li>
+            <li><a href="#" onclick="setView('owner')">Commission Calculator</a></li>
+            <li><a href="#" onclick="setView('owner')">WhatsApp Marketing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Working Hours</h4>
+          <ul>
+            <li style="color:rgba(255,255,255,0.6); font-size:0.9rem;">Dine-In: 11 AM - 11 PM</li>
+            <li style="color:rgba(255,255,255,0.6); font-size:0.9rem;">Home Delivery: 24 / 7</li>
+            <li style="color:rgba(255,255,255,0.6); font-size:0.9rem;">Tiffin Hours: 12 PM - 9 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 FoodHub Restaurant. All Rights Reserved.</p>
+        <p style="font-weight: 500; letter-spacing: 0.5px;">Website Concept by <strong style="color: var(--accent);">ChesitaWorkHub</strong></p>
+      </div>
+    </footer>
+
+    <!-- STICKY MOBILE BOTTOM BAR & CTA ACTIONS -->
+    <div class="mobile-bottom-actions">
+      <button class="mobile-bottom-btn active" onclick="scrollToId('home')">
+        <i data-lucide="home"></i>
+        <span>Home</span>
+      </button>
+      <button class="mobile-bottom-btn" onclick="scrollToId('menu-section')">
+        <i data-lucide="menu"></i>
+        <span>Menu</span>
+      </button>
+      <button class="mobile-bottom-btn" onclick="toggleCartDrawer(true)">
+        <i data-lucide="shopping-cart"></i>
+        <span>Cart</span>
+        <span class="badge" id="mobile-cart-badge-count">0</span>
+      </button>
+      <button class="mobile-bottom-btn" onclick="setView('owner')">
+        <i data-lucide="line-chart"></i>
+        <span>CRM Dashboard</span>
+      </button>
+    </div>
+
+    <!-- Quick Floating Mobile CTA WhatsApp/Call (Renders on mobile) -->
+    <div class="mobile-sticky-quick-ctas">
+      <a href="tel:+919876543210" class="quick-cta-btn call">
+        <i data-lucide="phone"></i>
+      </a>
+      <button class="quick-cta-btn whatsapp" onclick="openQuickWhatsAppOrder()">
+        <i data-lucide="message-square"></i>
+      </button>
+    </div>
+
+  </div> <!-- /#customer-view -->
+
+  <!-- ============================================================================== -->
+  <!-- ==================== 2. OWNER CRM & DASHBOARD VIEW CONTAINER ================= -->
+  <!-- ============================================================================== -->
+  <div id="owner-view" class="view-container">
+    <div class="dashboard-wrapper">
+      <div class="db-grid">
+        
+        <!-- SIDEBAR -->
+        <aside class="db-sidebar">
+          <div style="margin-bottom:30px; padding:0 10px;">
+            <div style="font-size:0.65rem; text-transform:uppercase; color:var(--accent); font-weight:800; letter-spacing:1px; margin-bottom:4px;">Sales Closing Tool</div>
+            <h3 style="color:#fff; font-size:1.15rem; font-weight:800; display:flex; align-items:center; gap:8px;">
+              <i data-lucide="pocket" style="color:var(--accent);"></i>Owner Suite
+            </h3>
+          </div>
+          
+          <ul class="db-nav-list">
+            <li class="db-nav-item active" id="db-nav-tab1" onclick="switchDashboardTab(1)">
+              <button><i data-lucide="bar-chart-2"></i> KPI Metrics</button>
+            </li>
+            <li class="db-nav-item" id="db-nav-tab2" onclick="switchDashboardTab(2)">
+              <button><i data-lucide="wallet"></i> Save Commissions</button>
+            </li>
+            <li class="db-nav-item" id="db-nav-tab3" onclick="switchDashboardTab(3)">
+              <button><i data-lucide="chef-hat"></i> Kitchen Queue <span class="badge" id="db-kitchen-queue-count" style="background:var(--danger); color:#fff; font-size:0.7rem; border-radius:50%; width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; margin-left:auto;">3</span></button>
+            </li>
+            <li class="db-nav-item" id="db-nav-tab4" onclick="switchDashboardTab(4)">
+              <button><i data-lucide="users"></i> Customer CRM</button>
+            </li>
+            <li class="db-nav-item" id="db-nav-tab5" onclick="switchDashboardTab(5)">
+              <button><i data-lucide="message-square"></i> Promo Marketing</button>
+            </li>
+            <li class="db-nav-item" id="db-nav-tab6" onclick="switchDashboardTab(6)">
+              <button><i data-lucide="trending-up"></i> Business ROI</button>
+            </li>
+          </ul>
+          
+          <!-- Quick Back Link -->
+          <div style="margin-top:auto; padding:20px 10px 0 10px; border-top:1px solid rgba(255,255,255,0.05);">
+            <button onclick="setView('customer')" style="color:var(--accent); font-weight:700; font-size:0.85rem; display:flex; align-items:center; gap:8px;">
+              <i data-lucide="arrow-left"></i> Back to Live Site
+            </button>
+          </div>
+        </aside>
+
+        <!-- MAIN PANEL CONTENTS -->
+        <main class="db-content">
+
+          <!-- TAB 1: KPI OVERVIEW & STATS -->
+          <div class="db-tab-pane active" id="db-pane-1">
+            <div class="db-header">
+              <div class="db-title-area">
+                <h2>Today's Business Metrics</h2>
+                <p>Overview of orders, direct bookings, and WhatsApp lead flow.</p>
+              </div>
+              <div style="background:var(--white); border:1px solid var(--border); padding:10px 20px; border-radius:8px; display:flex; align-items:center; gap:8px;">
+                <span class="live-dot" style="animation:pulseGlow 1.5s infinite; background:var(--success);"></span>
+                <span style="font-size:0.85rem; font-weight:700; color:var(--text);">Live Feed Active</span>
+              </div>
+            </div>
+
+            <!-- KPI Cards Grid -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-data">
+                  <h4>Daily Orders</h4>
+                  <p id="kpi-total-orders">42</p>
+                  <span class="trend-pill up"><i data-lucide="arrow-up-right"></i> +12% vs yest.</span>
+                </div>
+                <div class="kpi-icon"><i data-lucide="shopping-bag"></i></div>
+              </div>
+              
+              <div class="kpi-card">
+                <div class="kpi-data">
+                  <h4>Today's Revenue</h4>
+                  <p id="kpi-revenue">₹18,450</p>
+                  <span class="trend-pill up"><i data-lucide="arrow-up-right"></i> +8.5% vs yest.</span>
+                </div>
+                <div class="kpi-icon"><i data-lucide="indian-rupee"></i></div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-data">
+                  <h4>WhatsApp Orders</h4>
+                  <p id="kpi-whatsapp-orders">19</p>
+                  <span class="trend-pill up"><i data-lucide="arrow-up-right"></i> +22% this week</span>
+                </div>
+                <div class="kpi-icon"><i data-lucide="message-square"></i></div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-data">
+                  <h4>Dine-in Bookings</h4>
+                  <p id="kpi-reservations">12</p>
+                  <span class="trend-pill down"><i data-lucide="arrow-down-right"></i> -2% this week</span>
+                </div>
+                <div class="kpi-icon"><i data-lucide="calendar"></i></div>
+              </div>
+            </div>
+
+            <!-- Analytics Graphic Dashboard Row -->
+            <div class="analytics-grid">
+              <!-- Chart 1: Revenue Trends -->
+              <div class="chart-card">
+                <h3>Direct Sales Revenue Growth</h3>
+                <p>Growth profile comparing Website orders vs Food app orders.</p>
+                <div class="chart-canvas-wrapper">
+                  <canvas id="chart-revenue-trends"></canvas>
+                </div>
+              </div>
+              
+              <!-- Chart 2: Popular Dishes breakdown -->
+              <div class="chart-card">
+                <h3>Most Popular Order Items</h3>
+                <p>Quantities sold via Direct Website Menu (Real-time tracking).</p>
+                <div class="chart-canvas-wrapper">
+                  <canvas id="chart-popular-dishes"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live CRM Activity stream -->
+            <div class="crm-table-wrapper">
+              <div class="crm-table-header">
+                <h3>Live Customer Activity Stream</h3>
+                <p style="font-size:0.8rem; color:var(--text-muted);">Real-time stream of bookings & orders submitted on customer view.</p>
+              </div>
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Activity Type</th>
+                    <th>Customer Name</th>
+                    <th>Details</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="db-live-feed-tbody">
+                  <!-- Synced live via JS when customer orders or reserves -->
+                  <tr>
+                    <td>Just Now</td>
+                    <td><span class="crm-lead-badge">Discount Lead</span></td>
+                    <td>Priya Sharma</td>
+                    <td>Signed up for 15% OFF Coupon</td>
+                    <td><span style="color:var(--success); font-weight:700;">Synced</span></td>
+                  </tr>
+                  <tr>
+                    <td>5 Mins Ago</td>
+                    <td><span class="crm-lead-badge" style="background:#E0F2FE; color:#0369A1;">Table Reserved</span></td>
+                    <td>Amit Singhania</td>
+                    <td>Table for 4 Guests, 8:30 PM</td>
+                    <td><span style="color:var(--info); font-weight:700;">Confirmed</span></td>
+                  </tr>
+                  <tr>
+                    <td>10 Mins Ago</td>
+                    <td><span class="crm-lead-badge" style="background:#DCFCE7; color:#15803D;">WhatsApp Order</span></td>
+                    <td>Rahul Kumar</td>
+                    <td>Butter Chicken (2), Garlic Naan (4)</td>
+                    <td><span style="color:var(--success); font-weight:700;">Delivered</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <!-- TAB 2: COMMISSION SAVINGS CALCULATOR (The closing factor) -->
+          <div class="db-tab-pane" id="db-pane-2">
+            <div class="db-header">
+              <div class="db-title-area">
+                <h2>Commission Savings Calculator</h2>
+                <p>Evaluate aggregator commissions (Zomato/Swiggy at ~25%) against your own Direct Website Orders.</p>
+              </div>
+            </div>
+
+            <div class="savings-calculator-panel">
+              <div class="calc-grid">
+                
+                <div class="calc-inputs">
+                  <h3>Estimate Your Leakage</h3>
+                  <p>Drag the slider below to select your restaurant's average monthly online order sales. Watch the numbers sync instantly.</p>
+                  
+                  <div class="slider-group">
+                    <div class="slider-label">
+                      <span>Monthly Online Revenue</span>
+                      <span class="value-highlight" id="calc-sales-label">₹3,00,000</span>
+                    </div>
+                    <input type="range" class="range-slider" id="calc-sales-slider" min="50000" max="1000000" step="10000" value="300000" oninput="recalculateSavings()">
+                  </div>
+                  
+                  <div class="comparison-table-wrapper">
+                    <table class="comparison-table">
+                      <thead>
+                        <tr>
+                          <th>Platform</th>
+                          <th>Revenue</th>
+                          <th>App Commission (Avg 25%)</th>
+                          <th>Pocketed Cash</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Third-Party Aggregators</td>
+                          <td id="calc-rev-agg">₹3,00,000</td>
+                          <td class="high-loss" id="calc-loss-agg">₹75,000</td>
+                          <td id="calc-pocket-agg">₹2,25,000</td>
+                        </tr>
+                        <tr style="border-top:1.5px solid var(--accent);">
+                          <td style="color:var(--accent); font-weight:800;">Your FoodHub Website</td>
+                          <td style="color:var(--accent); font-weight:800;" id="calc-rev-web">₹3,00,000</td>
+                          <td class="high-save" style="font-weight:800;">₹0</td>
+                          <td style="color:var(--accent); font-weight:800;" id="calc-pocket-web">₹3,00,000</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div style="text-align: center;">
+                  <div style="background:var(--primary); color:#fff; padding:40px; border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);">
+                    <div style="font-size:0.75rem; text-transform:uppercase; color:var(--accent); font-weight:800; letter-spacing:1.5px; margin-bottom:8px;">Estimated Annual Value</div>
+                    <div class="savings-banner" style="display:block; text-align:center; background:none; border:none; padding:0; margin:0;">
+                      <div class="savings-amount" id="calc-annual-savings-label" style="font-size:3.2rem; color:var(--accent); margin-bottom:12px;">₹9,00,000</div>
+                      <h4 style="color:#fff; font-size:1.2rem; margin-bottom:8px;">Total Profit Saved Per Year</h4>
+                      <p style="color:#A1A1AA; font-size:0.85rem; max-width:280px; margin:0 auto;">By moving just 25% of orders to your direct brand website and commission-free channels.</p>
+                    </div>
+                    
+                    <button class="btn-accent" style="margin:24px auto 0 auto; display:flex;" onclick="setView('customer')">
+                      <i data-lucide="check-circle-2"></i> Launch Commission-Free Site Now
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: KITCHEN QUEUE & STAFF SERVICE BOARD -->
+          <div class="db-tab-pane" id="db-pane-3">
+            <div class="db-header">
+              <div class="db-title-area">
+                <h2>Kitchen & Dine-in Service Queue</h2>
+                <p>Live active ticket flow. Simulates backend order kitchen workflows.</p>
+              </div>
+              
+              <!-- Sound simulator button -->
+              <button class="btn-outline" onclick="simulateIncomingOrderSoundAlert()" style="background:#fff;">
+                <i data-lucide="volume-2"></i> Test Sound Alert
+              </button>
+            </div>
+
+            <div class="kitchen-board">
+              <!-- Column 1: New/Pending -->
+              <div class="kitchen-col col-new">
+                <div class="kitchen-col-header">
+                  <h4>New Orders / Calls</h4>
+                  <span class="count-badge" id="count-new-tickets">0</span>
+                </div>
+                <div class="kitchen-cards-list" id="list-tickets-new">
+                  <!-- Filled dynamically in app.js -->
+                </div>
+              </div>
+
+              <!-- Column 2: Preparing -->
+              <div class="kitchen-col col-prep">
+                <div class="kitchen-col-header">
+                  <h4>Preparing</h4>
+                  <span class="count-badge" id="count-prep-tickets">0</span>
+                </div>
+                <div class="kitchen-cards-list" id="list-tickets-preparing">
+                  <!-- Filled dynamically in app.js -->
+                </div>
+              </div>
+
+              <!-- Column 3: Ready for Pickup/Dinein -->
+              <div class="kitchen-col col-ready">
+                <div class="kitchen-col-header">
+                  <h4>Ready</h4>
+                  <span class="count-badge" id="count-ready-tickets">0</span>
+                </div>
+                <div class="kitchen-cards-list" id="list-tickets-ready">
+                  <!-- Filled dynamically in app.js -->
+                </div>
+              </div>
+
+              <!-- Column 4: Delivered/Completed -->
+              <div class="kitchen-col col-delivered">
+                <div class="kitchen-col-header">
+                  <h4>Completed</h4>
+                  <span class="count-badge" id="count-delivered-tickets">0</span>
+                </div>
+                <div class="kitchen-cards-list" id="list-tickets-completed">
+                  <!-- Filled dynamically in app.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: CUSTOMER DATABASE CRM (The Client Closing CRM Page) -->
+          <div class="db-tab-pane" id="db-pane-4">
+            <div class="db-header">
+              <div class="db-title-area">
+                <h2>Customer CRM Database</h2>
+                <p>Your own database of customers. Run repeat sales campaigns without paying commissions to food platforms.</p>
+              </div>
+              <button class="btn-accent" onclick="switchDashboardTab(5)">
+                <i data-lucide="message-square"></i> Send WhatsApp Broadcast
+              </button>
+            </div>
+
+            <div class="crm-table-wrapper">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Phone Number</th>
+                    <th>Email Address</th>
+                    <th>Favorite Food</th>
+                    <th>Total Orders</th>
+                    <th>Customer Value</th>
+                    <th>Campaign Action</th>
+                  </tr>
+                </thead>
+                <tbody id="db-crm-tbody">
+                  <!-- Populated dynamically and synced via App.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 5: MARKETING AUTOMATION CONTROLS -->
+          <div class="db-tab-pane" id="db-pane-5">
+            <div class="db-header">
+              <div class="db-title-area">
+                <h2>Marketing Automation Suite</h2>
+                <p>Draft and launch WhatsApp or SMS promo broadcasts to segments of your CRM database to drive repeat dinner orders.</p>
+              </div>
+            </div>
+
+            <div class="mktg-grid">
+              
+              <!-- Left side: Choose Campaigns -->
+              <div class="mktg-card">
+                <h3>Select Offer Broadcast</h3>
+                <p>Choose an automated offer templates to launch to your customers. High-converting direct marketing templates.</p>
+                
+                <div class="campaign-options">
+                  
+                  <div class="camp-row">
+                    <div class="camp-details">
+                      <h4>Weekend Feast Discount Campaign</h4>
+                      <p>Message: <em>"Hi [Name], weekend is here! Order Butter Chicken now & get 20% OFF using code FEAST20. Order direct: [Link]"</em></p>
+                    </div>
+                    <button class="btn-camp-launch" onclick="launchMarketingBroadcast('Weekend Feast', 20)">
+                      <i data-lucide="send"></i> Launch
+                    </button>
+                  </div>
+
+                  <div class="camp-row">
+                    <div class="camp-details">
+                      <h4>Loyalty VIP Point Recovery</h4>
+                      <p>Message: <em>"Hi [Name], you have 150 unused points waiting. Use them to redeem a FREE dessert tonight! Click: [Link]"</em></p>
+                    </div>
+                    <button class="btn-camp-launch" onclick="launchMarketingBroadcast('Loyalty VIP Recall', 15)">
+                      <i data-lucide="send"></i> Launch
+                    </button>
+                  </div>
+
+                  <div class="camp-row">
+                    <div class="camp-details">
+                      <h4>Monsoon Special Combo Promo</h4>
+                      <p>Message: <em>"Raining outside? Get steaming hot Tandoori platters at ₹299 delivered in 20 mins. Click to order: [Link]"</em></p>
+                    </div>
+                    <button class="btn-camp-launch" onclick="launchMarketingBroadcast('Monsoon Special', 18)">
+                      <i data-lucide="send"></i> Launch
+                    </button>
+                  </div>
+
+                  <div class="camp-row">
+                    <div class="camp-details">
+                      <h4>15% OFF First Order Coupon Sweep</h4>
+                      <p>Send to all leads collected from the first-order discount popup to convert them to active paying customers.</p>
+                    </div>
+                    <button class="btn-camp-launch" onclick="launchMarketingBroadcast('Lead Popup Sweep', 15)">
+                      <i data-lucide="send"></i> Launch
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Right side: Broadcast live simulations logs -->
+              <div class="mktg-card">
+                <div class="results-header-row">
+                  <h3>Broadcast Simulation Console</h3>
+                  <div class="sim-loader" id="campaign-sim-loader">
+                    <i data-lucide="loader" style="width:16px; height:16px;"></i>
+                    <span>Broadcasting...</span>
+                  </div>
+                </div>
+                
+                <div class="camp-results-box">
+                  <div class="results-stats-row">
+                    <div class="result-stat-box">
+                      <h5>Sent To</h5>
+                      <p id="mktg-stat-sent">0</p>
+                    </div>
+                    <div class="result-stat-box">
+                      <h5>Delivered / Read</h5>
+                      <p id="mktg-stat-read">0%</p>
+                    </div>
+                    <div class="result-stat-box">
+                      <h5>Est. Orders</h5>
+                      <p id="mktg-stat-conversions">0</p>
+                    </div>
+                  </div>
+                  
+                  <div class="result-log" id="mktg-terminal-log">
+                    Ready to broadcast. Click "Launch" on any campaign to simulate WhatsApp message broadcasts and track click-rates...
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAB 6: ROI COMPARISON (BUSINESS GROWTH PITCH) -->
+          <div class="db-tab-pane" id="db-pane-6">
+            <div class="db-header">
+              <div class="db-title-area">
+                <h2>Why FoodHub Technology Grows Your Business</h2>
+                <p>Direct ROI comparison showing the leakages of old operational practices vs website enablement.</p>
+              </div>
+            </div>
+
+            <div class="comparison-grid">
+              
+              <!-- Traditional way card -->
+              <div class="compare-card old-way">
+                <h3><i data-lucide="x-circle"></i> Traditional Restaurant Way</h3>
+                <ul class="compare-list">
+                  <li class="compare-item">
+                    <i data-lucide="alert-circle"></i>
+                    <div class="compare-item-info">
+                      <h4>Phone Orders / Zomato Dependent</h4>
+                      <p>Losing 25-30% on every order. Zero customer details collected for future promos.</p>
+                    </div>
+                  </li>
+                  <li class="compare-item">
+                    <i data-lucide="alert-circle"></i>
+                    <div class="compare-item-info">
+                      <h4>Messy WhatsApp Manual Messaging</h4>
+                      <p>Orders get mixed up. Manual copy-pasting of menu items takes hours of staff time.</p>
+                    </div>
+                  </li>
+                  <li class="compare-item">
+                    <i data-lucide="alert-circle"></i>
+                    <div class="compare-item-info">
+                      <h4>No Table Automation</h4>
+                      <p>Staff wastes time running menus back and forth. Hard to capture peak hour table turnovers.</p>
+                    </div>
+                  </li>
+                  <li class="compare-item">
+                    <i data-lucide="alert-circle"></i>
+                    <div class="compare-item-info">
+                      <h4>Zero Database Ownership</h4>
+                      <p>No analytics or records. When third-party delivery apps change search algorithms, your sales crash.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- New enabled way card -->
+              <div class="compare-card new-way">
+                <h3><i data-lucide="check-circle2"></i> FoodHub Enabled Restaurant</h3>
+                <ul class="compare-list">
+                  <li class="compare-item">
+                    <i data-lucide="indian-rupee"></i>
+                    <div class="compare-item-info">
+                      <h4>0% Commission Orders</h4>
+                      <p>Accept direct ordering straight on WhatsApp. Keep all your margins for yourself.</p>
+                    </div>
+                  </li>
+                  <li class="compare-item">
+                    <i data-lucide="qr-code"></i>
+                    <div class="compare-item-info">
+                      <h4>Dine-in QR Waiter & Bill Systems</h4>
+                      <p>Speed up table rotations by 15%. Customers scan to order, summon waiters, or request bills instantly.</p>
+                    </div>
+                  </li>
+                  <li class="compare-item">
+                    <i data-lucide="users"></i>
+                    <div class="compare-item-info">
+                      <h4>Permanent CRM Customer Ownership</h4>
+                      <p>Collect name, phone, and food preferences automatically. Own your customer base forever.</p>
+                    </div>
+                  </li>
+                  <li class="compare-item">
+                    <i data-lucide="message-square"></i>
+                    <div class="compare-item-info">
+                      <h4>Repeat Marketing Campaigns</h4>
+                      <p>Simulate sending promo campaigns directly to repeat visitors. Drive weekend demand at ₹0 media cost.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+
+            <!-- Closing ROI Highlight Box -->
+            <div style="background:var(--accent-light); border:1px solid var(--accent); padding:30px; border-radius:var(--radius-lg); text-align:center;">
+              <h3 style="color:var(--accent); font-size:1.6rem; margin-bottom:8px;">The Bottom Line Decision</h3>
+              <p style="color:var(--primary); font-size:1.05rem; font-weight:600; max-width:700px; margin:0 auto 20px auto;">
+                A single subscription setup with ChesitaWorkHub website technology pays for itself within the first 10 direct orders of the month. The rest is pure profit.
+              </p>
+              <button class="btn-primary" style="margin: 0 auto;" onclick="setView('customer')">
+                <i data-lucide="check-circle"></i> Close Demo & Generate Quotation
+              </button>
+            </div>
+
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div> <!-- /#owner-view -->
+
+  <!-- ============================================================================== -->
+  <!-- ======================== MODALS, OVERLAYS & POPUPS ========================== -->
+  <!-- ============================================================================== -->
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-content">
+      <button class="modal-close-btn" onclick="closeProductModal()"><i data-lucide="x"></i></button>
+      
+      <!-- Left side: Food Image -->
+      <div class="modal-img-col">
+        <img id="modal-dish-img" src="" alt="Dish Image">
+      </div>
+
+      <!-- Right side: Info details -->
+      <div class="modal-info-col">
+        <div class="modal-title-row">
+          <h3 class="modal-title" id="modal-dish-name">Butter Chicken</h3>
+          <span class="dish-rating" id="modal-dish-rating">4.8 ★</span>
+        </div>
+        
+        <div class="modal-meta-row">
+          <div class="modal-meta-item">
+            <i data-lucide="flame"></i>
+            <span id="modal-dish-calories">450 kcal</span>
+          </div>
+          <div class="modal-meta-item">
+            <i data-lucide="clock"></i>
+            <span id="modal-dish-preptime">20 mins prep</span>
+          </div>
+          <div class="modal-meta-item">
+            <span class="veg-indicator-dot veg" id="modal-dish-diet-dot"></span>
+            <span id="modal-dish-diet-text">Veg</span>
+          </div>
+        </div>
+
+        <p class="modal-desc" id="modal-dish-desc">
+          Creamy slow-cooked chicken chunks marinated in yogurt, spices, and a rich buttery tomato-cashew curry paste.
+        </p>
+
+        <div class="modal-ingredients">
+          <h4>Key Ingredients</h4>
+          <p id="modal-dish-ingredients">Premium Chicken Breasts, Fresh Tomatoes, Cashew Paste, Kasoori Methi, Pure Butter, Spices.</p>
+        </div>
+
+        <div class="addons-section">
+          <h4>Customize Order (Add-ons)</h4>
+          <div class="addons-list">
+            <label class="addon-label-checkbox">
+              <input type="checkbox" name="addon" value="extra-butter" data-price="30" onchange="updateModalPrice()"> Extra Butter
+              <span class="addon-price">+ ₹30</span>
+            </label>
+            <label class="addon-label-checkbox">
+              <input type="checkbox" name="addon" value="cheese-slice" data-price="40" onchange="updateModalPrice()"> Melted Cheese Slice
+              <span class="addon-price">+ ₹40</span>
+            </label>
+            <label class="addon-label-checkbox">
+              <input type="checkbox" name="addon" value="spicy-chili" data-price="10" onchange="updateModalPrice()"> Extra Hot Chilies
+              <span class="addon-price">+ ₹10</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Footer Checkout -->
+        <div class="modal-footer">
+          <div class="modal-qty-price-row">
+            <div class="modal-qty-selector">
+              <button class="modal-qty-btn" onclick="changeModalQty(-1)">-</button>
+              <span class="modal-qty-val" id="modal-qty-counter">1</span>
+              <button class="modal-qty-btn" onclick="changeModalQty(1)">+</button>
+            </div>
+            <span class="modal-total-price" id="modal-total-price-label">₹349</span>
+          </div>
+
+          <div class="modal-actions-row">
+            <button class="btn-outline btn-card-order whatsapp" onclick="triggerWhatsAppOrderFromModal()">
+              <i data-lucide="message-square"></i> WhatsApp Order
+            </button>
+            <button class="btn-primary" onclick="addProductToCartFromModal()">
+              <i data-lucide="shopping-cart"></i> Add To Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEAD GENERATION 15% OFF POPUP -->
+  <div class="lead-popup-overlay" id="lead-popup">
+    <div class="lead-popup-box">
+      <button class="lead-close-btn" onclick="closeLeadPopup()"><i data-lucide="x"></i></button>
+      <div class="lead-banner-image">
+        <h2>Grab 15% OFF</h2>
+        <p>Subscribe to our VIP Loyalty list & get 15% discount coupon code instantly on WhatsApp!</p>
+      </div>
+      <div class="lead-form-body">
+        <form id="lead-gen-form" onsubmit="handleLeadSubmit(event)">
+          <div class="form-group">
+            <label for="lead-name">Your Full Name</label>
+            <input type="text" id="lead-name" placeholder="E.g., Priya Sharma" required>
+          </div>
+          <div class="form-group">
+            <label for="lead-phone">WhatsApp Number</label>
+            <input type="tel" id="lead-phone" placeholder="E.g., +91 98765 43210" required>
+          </div>
+          <div class="form-group">
+            <label for="lead-email">Email Address</label>
+            <input type="email" id="lead-email" placeholder="E.g., priya@gmail.com" required>
+          </div>
+          <div class="form-group">
+            <label for="lead-fav-food">Favorite Food Cuisine</label>
+            <select id="lead-fav-food">
+              <option value="North Indian" selected>North Indian (Thali, Butter Chicken)</option>
+              <option value="South Indian">South Indian (Dosa, Idli)</option>
+              <option value="Chinese">Chinese (Noodles, Momos)</option>
+              <option value="Biryani">Mughlai Biryani</option>
+              <option value="Desserts">Desserts & Brownies</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="btn-lead-submit">
+            <i data-lucide="ticket"></i> Get 15% Coupon Code
+          </button>
+        </form>
+        <p class="lead-footer-note">We never spam. You can unsubscribe at any time.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT & CART DRAWER -->
+  <div class="cart-drawer-overlay" id="cart-overlay" onclick="toggleCartDrawer(false)"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Digital Cart</h3>
+      <button class="btn-icon" onclick="toggleCartDrawer(false)" style="border:none; background:none;"><i data-lucide="x"></i></button>
+    </div>
+    
+    <div class="cart-body">
+      <!-- Empty state -->
+      <div class="cart-empty-state" id="cart-empty-state-box">
+        <i data-lucide="shopping-bag" style="width:48px; height:48px;"></i>
+        <p>Your cart is empty. View our menu and add delicious food to order.</p>
+        <button class="btn-outline" onclick="toggleCartDrawer(false); scrollToMenu();">View Menu</button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div class="cart-items-list" id="cart-items-container">
+        <!-- Rendered Dynamically in app.js -->
+      </div>
+    </div>
+
+    <!-- Cart Footer Details -->
+    <div class="cart-footer" id="cart-footer-box" style="display:none;">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal-label">₹0</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Delivery Fee</span>
+        <span style="color:var(--success); font-weight:700;">FREE (Direct Ordering)</span>
+      </div>
+      <div class="cart-summary-row total">
+        <span>Total Amount</span>
+        <span id="cart-total-label">₹0</span>
+      </div>
+      
+      <div class="cart-checkout-actions">
+        <button class="btn-whatsapp-color" style="width:100%; justify-content:center;" onclick="triggerWhatsAppCartCheckout()">
+          <i data-lucide="message-square"></i> Checkout on WhatsApp
+        </button>
+        <button class="btn-primary" style="width:100%; justify-content:center;" onclick="simulateDirectOnlineCheckout()">
+          <i data-lucide="credit-card"></i> Pay Online (0% Fees)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOMER ACCOUNT DRAWER -->
+  <div class="cart-drawer-overlay" id="account-overlay" onclick="toggleAccountDrawer(false)"></div>
+  <div class="account-drawer" id="account-drawer">
+    <div class="account-header">
+      <h3 style="font-size:1.25rem; font-weight:800;">Customer Loyalty Account</h3>
+      <button class="btn-icon" onclick="toggleAccountDrawer(false)" style="border:none; background:none;"><i data-lucide="x"></i></button>
+    </div>
+    
+    <div class="account-profile-pane">
+      <div class="profile-avatar">U</div>
+      <div class="profile-info">
+        <h4 id="user-profile-name">Patron Guest</h4>
+        <p id="user-profile-phone">+91 98765 XXXXX</p>
+      </div>
+    </div>
+
+    <div class="loyalty-score-box">
+      <h5>Loyalty Reward Club</h5>
+      <div class="loyalty-points" id="user-loyalty-points">150 <span>pts</span></div>
+      <p class="loyalty-reward-note">100 Points = ₹100 direct cash discount. Earn points automatically on every meal order!</p>
+    </div>
+
+    <div class="account-section-title">Active Coupons</div>
+    <div style="border:1px dashed var(--accent); background:var(--accent-light); padding:12px; border-radius:8px; margin-bottom:24px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <strong style="color:var(--accent); font-size:0.9rem;">FIRST15</strong>
+        <p style="font-size:0.75rem; color:var(--text); margin-top:2px;">Get 15% off first direct order</p>
+      </div>
+      <span style="font-size:0.75rem; font-weight:700; color:var(--accent); text-transform:uppercase;">Active</span>
+    </div>
+
+    <div class="account-section-title">Recent Orders</div>
+    <div class="recent-orders-list" id="account-recent-orders-container">
+      <!-- Sync order history dynamically -->
+      <div class="recent-order-card">
+        <div class="ro-header">
+          <span>ORDER #FH-8932</span>
+          <span class="ro-status">Delivered</span>
+        </div>
+        <div class="ro-items">1x Paneer Tikka, 2x Garlic Naan</div>
+        <div class="ro-price">₹360 • Paid Online</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE SOCIAL PROOF NOTIFICATION TOAST -->
+  <div class="social-proof-toast-container">
+    <div class="social-proof-toast" id="social-proof-toast">
+      <div class="toast-image-box">
+        <i data-lucide="bell"></i>
+      </div>
+      <div class="toast-info">
+        <p class="toast-text" id="social-toast-msg">
+          <span class="user-name">Rahul Sharma</span> <span class="action-bold">ordered</span> Paneer Tikka
+        </p>
+        <p class="toast-time" id="social-toast-time">1 min ago</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI FOOD ASSISTANT FLOATING CHATBOT -->
+  <div class="ai-bot-container">
+    <button class="ai-bot-trigger" id="chatbot-trigger" onclick="toggleChatbotWindow()">
+      <i data-lucide="message-circle" id="chatbot-trigger-icon"></i>
+    </button>
+    
+    <div class="ai-chatbot-window" id="chatbot-window">
+      <!-- Header -->
+      <div class="chat-header">
+        <div class="chat-bot-avatar">
+          <i data-lucide="sparkles" style="color:#fff; width:18px; height:18px;"></i>
+        </div>
+        <div class="chat-bot-info">
+          <h4>FoodHub AI Assistant</h4>
+          <p><span class="online-dot"></span> Online Recommendations</p>
+        </div>
+        <button class="chat-close-btn" onclick="toggleChatbotWindow()" style="border:none; background:none;">
+          <i data-lucide="minus"></i>
+        </button>
+      </div>
+      
+      <!-- Messages Panel -->
+      <div class="chat-messages" id="chatbot-messages-container">
+        <div class="chat-bubble bot">
+          Hello! I am your FoodHub AI Butler. How can I help you dine today?
+        </div>
+      </div>
+
+      <!-- Quick Shortcuts Actions -->
+      <div class="chat-suggested-actions">
+        <button class="chat-action-btn" onclick="triggerChatbotAction('Suggest Veg Food')">Suggest Veg Food</button>
+        <button class="chat-action-btn" onclick="triggerChatbotAction('Suggest Non-Veg')">Recommend Non-Veg</button>
+        <button class="chat-action-btn" onclick="triggerChatbotAction('Recommend Best Seller')">Best Sellers</button>
+        <button class="chat-action-btn" onclick="triggerChatbotAction('Reserve Table')">Book Table</button>
+      </div>
+
+      <!-- Input Area -->
+      <form class="chat-input-area" onsubmit="handleChatbotInputSubmit(event)">
+        <input type="text" id="chatbot-user-input" placeholder="Ask for calorie info, diets, dishes...">
+        <button type="submit" class="chat-send-btn">
+          <i data-lucide="send" style="width:16px; height:16px;"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Audio elements for CRM alert simulation -->
+  <audio id="sound-alert" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-500.wav" preload="auto"></audio>
+
+  <!-- DUAL-MODE INTERACTIVE TOUR GUIDE OVERLAY -->
+  <div class="modal-overlay" id="tour-overlay">
+    <div class="tour-box" id="tour-box">
+      <!-- Populated dynamically via app.js -->
+    </div>
+  </div>
+
+  <!-- APP JAVASCRIPT LOGIC -->
+  <script src="app.js"></script>
+</body>
+</html>
