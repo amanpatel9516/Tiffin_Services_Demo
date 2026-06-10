@@ -110,6 +110,24 @@ window.addEventListener('DOMContentLoaded', () => {
       startDemoTour();
     }
   }, 1800);
+
+  // Setup scroll listener for navigation highlighting
+  window.addEventListener('scroll', handleScrollHighlight);
+  
+  // Prepopulate a mock booking in the profile for realistic initial state
+  const rbContainer = document.getElementById('account-recent-bookings-container');
+  if (rbContainer) {
+    rbContainer.innerHTML = `
+      <div class="recent-order-card" style="border-left: 4px solid var(--accent);">
+        <div class="ro-header">
+          <span>BOOKING #RES-4820</span>
+          <span class="ro-status" style="color:var(--accent);">Completed</span>
+        </div>
+        <div class="ro-items">Table for 2 Guests</div>
+        <div class="ro-price">2026-06-08 at 07:30 PM • Candlelight setup</div>
+      </div>
+    `;
+  }
 });
 
 // ==================== NAVIGATION & TOGGLES ====================
@@ -731,6 +749,24 @@ function triggerWhatsAppCartCheckout() {
   // Log into CRM database
   pushLiveOrderToCRM('Direct WhatsApp Order', 'Patron Guest', itemsText.replace(/\n/g, '; '), total);
   
+  // Push recent order to customer profile account drawer
+  const roContainer = document.getElementById('account-recent-orders-container');
+  if (roContainer) {
+    const orderId = `FH-${Math.floor(1000 + Math.random() * 9000)}`;
+    const itemsLine = cart.map(item => `${item.qty}x ${item.name}`).join(', ');
+    roContainer.innerHTML = `
+      <div class="recent-order-card" style="animation: slideInToast 0.3s ease-out;">
+        <div class="ro-header">
+          <span>ORDER #${orderId}</span>
+          <span class="ro-status">Pending</span>
+        </div>
+        <div class="ro-items">${itemsLine}</div>
+        <div class="ro-price">₹${total} • WhatsApp Order</div>
+      </div>
+      ${roContainer.innerHTML}
+    `;
+  }
+  
   // Open WhatsApp Link
   window.open(`https://api.whatsapp.com/send?phone=919876543210&text=${encodeURIComponent(text)}`, '_blank');
   
@@ -852,6 +888,26 @@ function handleTableBookingSubmit(event) {
     
     // Push customer to database CRM
     syncUserToCRMDatabase(name, phone, '', 'Table Reservation');
+    
+    // Push recent booking to customer profile account drawer list
+    const rbContainer = document.getElementById('account-recent-bookings-container');
+    if (rbContainer) {
+      const noBookings = rbContainer.querySelector('.no-bookings-message');
+      if (noBookings) noBookings.remove();
+      
+      const bookingId = `RES-${Math.floor(1000 + Math.random() * 9000)}`;
+      rbContainer.innerHTML = `
+        <div class="recent-order-card" style="border-left: 4px solid var(--accent); animation: slideInToast 0.3s ease-out;">
+          <div class="ro-header">
+            <span>BOOKING #${bookingId}</span>
+            <span class="ro-status" style="color:var(--accent);">Confirmed</span>
+          </div>
+          <div class="ro-items">Table for ${guests} Guests</div>
+          <div class="ro-price">${date} at ${time} • ${requests !== 'None' ? requests : 'No special requests'}</div>
+        </div>
+        ${rbContainer.innerHTML}
+      `;
+    }
     
     // Clear Form inputs
     document.getElementById('table-booking-form').reset();
@@ -1795,3 +1851,113 @@ function renderTourStep() {
   
   lucide.createIcons();
 }
+
+// Sync active states on scroll for site-nav and mobile bottom actions
+function handleScrollHighlight() {
+  if (currentView !== 'customer') return;
+  
+  const sections = ['home', 'dine-in-section', 'categories-section', 'specials-section', 'menu-section', 'reviews-section', 'reservation-section', 'gallery-section', 'delivery-section'];
+  let currentSection = 'home';
+  
+  const scrollPosition = window.scrollY + 220; // Offset for headers
+  
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.offsetHeight > 0 && el.offsetTop > 0) {
+      const top = el.offsetTop;
+      const height = el.offsetHeight;
+      if (scrollPosition >= top && scrollPosition < top + height) {
+        currentSection = id;
+      }
+    }
+  });
+  
+  // Sync desktop navigation active state
+  const navLinks = document.querySelectorAll('.nav-links .nav-link');
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    const href = link.getAttribute('href');
+    if (href === `#${currentSection}`) {
+      link.classList.add('active');
+    } else if (currentSection === 'dine-in-section' && href === '#dine-in-section') {
+      link.classList.add('active');
+    } else if (currentSection === 'categories-section' && href === '#menu-section') {
+      link.classList.add('active');
+    } else if (currentSection === 'specials-section' && href === '#menu-section') {
+      link.classList.add('active');
+    } else if (currentSection === 'gallery-section' && href === '#reviews-section') {
+      link.classList.add('active');
+    }
+  });
+
+  // Sync mobile bottom actions active state
+  const bottomBtns = document.querySelectorAll('.mobile-bottom-actions .mobile-bottom-btn');
+  bottomBtns.forEach(btn => btn.classList.remove('active'));
+  
+  if (currentSection === 'home') {
+    document.querySelector('.mobile-bottom-actions button[onclick*="home"]')?.classList.add('active');
+  } else if (currentSection === 'menu-section' || currentSection === 'specials-section' || currentSection === 'categories-section') {
+    document.querySelector('.mobile-bottom-actions button[onclick*="menu-section"]')?.classList.add('active');
+  }
+}
+
+// ==================== MOBILE UTILITY FUNCTIONS ====================
+
+/**
+ * Toggles the demo control bar expand/collapse on mobile.
+ * Only active on small screens; does nothing on desktop.
+ */
+function toggleDemoBar() {
+  if (window.innerWidth > 768) return;
+
+  const bar = document.getElementById('demo-control-bar');
+  const siteNav = document.querySelector('.site-nav');
+  bar.classList.toggle('expanded');
+
+  // After the CSS transition, recalculate the site-nav top position
+  setTimeout(() => {
+    const barHeight = bar.getBoundingClientRect().height;
+    if (siteNav) siteNav.style.top = barHeight + 'px';
+
+    const viewContainers = document.querySelectorAll('.view-container.active');
+    viewContainers.forEach(vc => {
+      vc.style.paddingTop = (barHeight + 56) + 'px';
+    });
+  }, 360);
+}
+
+/**
+ * Smooth-scrolls to a section by ID, accounting for sticky demo bar + nav heights.
+ */
+function scrollToId(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  const demoBar = document.getElementById('demo-control-bar');
+  const siteNav = document.querySelector('.site-nav');
+  const demoH = demoBar ? demoBar.getBoundingClientRect().height : 65;
+  const navH = (siteNav && window.innerWidth <= 768) ? 56 : 0;
+  const offset = demoH + navH + 8;
+
+  const targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: targetTop, behavior: 'smooth' });
+
+  // Update mobile bottom nav active state
+  const bottomBtns = document.querySelectorAll('.mobile-bottom-actions .mobile-bottom-btn');
+  bottomBtns.forEach(btn => btn.classList.remove('active'));
+  const activeBtn = document.querySelector(`.mobile-bottom-actions button[onclick*="${id}"]`);
+  if (activeBtn) activeBtn.classList.add('active');
+}
+
+/**
+ * Auto-collapse demo bar and reset inline styles on resize to desktop.
+ */
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 768) {
+    const bar = document.getElementById('demo-control-bar');
+    if (bar) bar.classList.remove('expanded');
+    const siteNav = document.querySelector('.site-nav');
+    if (siteNav) siteNav.style.top = '';
+    document.querySelectorAll('.view-container').forEach(vc => vc.style.paddingTop = '');
+  }
+});

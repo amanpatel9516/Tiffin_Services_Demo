@@ -11,10 +11,15 @@
 <body>
 
   <!-- ==================== PERSISTENT FLOATING DEMO CONTROL BAR ==================== -->
-  <header class="demo-control-bar">
-    <div class="demo-logo">
-      <i data-lucide="sparkles"></i>
-      <span>Chesita<span class="highlight">WorkHub</span> Demo</span>
+  <header class="demo-control-bar" id="demo-control-bar">
+    <div class="demo-logo" onclick="toggleDemoBar()" id="demo-logo-row">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <i data-lucide="sparkles"></i>
+        <span>Chesita<span class="highlight">WorkHub</span> Demo</span>
+      </div>
+      <div class="demo-bar-toggle-icon" id="demo-bar-chevron">
+        <i data-lucide="chevron-down"></i>
+      </div>
     </div>
     
     <div class="demo-selectors">
@@ -750,6 +755,10 @@
         <i data-lucide="shopping-cart"></i>
         <span>Cart</span>
         <span class="badge" id="mobile-cart-badge-count">0</span>
+      </button>
+      <button class="mobile-bottom-btn" onclick="toggleAccountDrawer(true)">
+        <i data-lucide="user"></i>
+        <span>Profile</span>
       </button>
       <button class="mobile-bottom-btn" onclick="setView('owner')">
         <i data-lucide="line-chart"></i>
@@ -1505,7 +1514,7 @@
     </div>
 
     <div class="account-section-title">Recent Orders</div>
-    <div class="recent-orders-list" id="account-recent-orders-container">
+    <div class="recent-orders-list" id="account-recent-orders-container" style="flex: 1; max-height: 200px; margin-bottom: 20px;">
       <!-- Sync order history dynamically -->
       <div class="recent-order-card">
         <div class="ro-header">
@@ -1515,6 +1524,12 @@
         <div class="ro-items">1x Paneer Tikka, 2x Garlic Naan</div>
         <div class="ro-price">₹360 • Paid Online</div>
       </div>
+    </div>
+
+    <div class="account-section-title">Table Reservations</div>
+    <div class="recent-orders-list" id="account-recent-bookings-container" style="flex: 1; max-height: 200px;">
+      <!-- Sync booking history dynamically -->
+      <div class="no-bookings-message" style="font-size:0.8rem; color:var(--text-muted); padding:10px 0;">No active table bookings found.</div>
     </div>
   </div>
 
